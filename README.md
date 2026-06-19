@@ -57,7 +57,18 @@ src/
     sensingcw/                 # ROS 2: point-cloud publisher + grasp detection
     moveit_demo/               # ROS 2: MoveIt 2 grasp execution (UR5e)
 ```
+## Scope & limitations
+This is a classical, feature-based Structure-from-Motion pipeline built as a
+coursework, not a production system. Reconstruction is **sparse** and sensitive
+to viewpoint, texture and the small number of input views, so absolute metric
+accuracy is limited. The focus is the **end-to-end flow** — perception → grasp
+reasoning → ROS 2 / MoveIt 2 execution — and the systems integration, rather than
+reconstruction quality. Dense or learned reconstruction (MVS, or an RGB-D sensor)
+would be the natural next step for production use.
+
 
 ## Notes
 - Input RGB images / object masks (YCB) and generated outputs (`.ply`, `.pkl`, visualizations) are **not** committed — point the scripts at your own data directory.
 - This repository contains source only; ROS 2 `build/`, `install/` and `log/` artifacts are excluded.
+
+
